@@ -204,6 +204,10 @@ Enabling an API is free. You pay only for the resources you create with it.
 - [ ] Enabled the Compute and Storage APIs
 - [ ] Found the Quotas page
 
+## Cloud Shell CLI Reference
+
+See [cloud-shell-commands.md](cloud-shell-commands.md) for billing and project check commands.
+
 ## Previous / Next
 
 - [Day 1: Introduction to Cloud and GCP](../Day-1-Introduction-to-Cloud-and-GCP/README.md)
