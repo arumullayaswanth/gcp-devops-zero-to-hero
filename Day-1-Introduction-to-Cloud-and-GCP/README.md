@@ -50,7 +50,7 @@ Cloud is not always cheaper. Steady, predictable workloads can cost less on owne
 | **Virtualization** | One physical server split into many virtual computers |
 | **Virtual Machine (VM)** | A computer made by software, not hardware |
 | **API** | A way for one software to talk to another |
-| **Region** | A geographic location of Azure data centers (e.g. East US) |
+| **Region** | A geographic location of GCP data centers (e.g. East US) |
 | **Availability Zone** | Physically separate data centers inside a region |
 | **Scalability** | Add/remove resources as workload changes |
 | **Elasticity** | Resources adjust automatically with demand |
