@@ -42,6 +42,26 @@ Cloud computing means renting computing resources (servers, storage, databases, 
 
 Cloud is not always cheaper. Steady, predictable workloads can cost less on owned hardware, and there are data residency or latency cases that favor on-premises.
 
+
+## Key Vocabulary
+
+| Term | Simple Meaning |
+|------|----------------|
+| **Virtualization** | One physical server split into many virtual computers |
+| **Virtual Machine (VM)** | A computer made by software, not hardware |
+| **API** | A way for one software to talk to another |
+| **Region** | A geographic location of Azure data centers (e.g. East US) |
+| **Availability Zone** | Physically separate data centers inside a region |
+| **Scalability** | Add/remove resources as workload changes |
+| **Elasticity** | Resources adjust automatically with demand |
+| **Agility** | Create and change infrastructure in minutes |
+| **High Availability** | Keep the app running with little downtime |
+| **Fault Tolerance** | One part fails, the system keeps working |
+| **Disaster Recovery** | Recover the app after a major outage |
+| **Load Balancing** | Spread traffic evenly across servers |
+
+---
+
 ## 3. Why GCP? GCP vs AWS vs Azure
 
 ### Where each stands
