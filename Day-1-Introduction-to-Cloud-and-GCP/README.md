@@ -4,7 +4,7 @@
 
 - What is Cloud Computing? Cloud vs Traditional IT
 - Why GCP? GCP vs AWS vs Azure (with an honest comparison)
-- Set up a GCP free account
+- Set up a GCP account and understand individual and company organizations
 - Understanding the GCP Console and Cloud Shell
 
 ---
@@ -96,28 +96,137 @@ Cloud is not always cheaper. Steady, predictable workloads can cost less on owne
 | Data warehouse | BigQuery | Redshift | Synapse |
 | IAM | Cloud IAM | IAM | Entra ID / RBAC |
 
-## 4. Set Up a GCP Free Account
+## 4. Set Up a GCP Free Account and Organization
 
-Check the current offer at <https://cloud.google.com/free>, since terms change.
+Before creating a virtual machine, database or any other cloud resource, you need access to Google Cloud.
 
-At the time of writing, you get:
+There are two common ways to get started:
 
-- A **free trial credit** (historically $300, valid for 90 days) for new customers.
-- **Always Free** usage limits on some products (for example, one e2-micro VM per month in certain US regions, 5 GB of Cloud Storage, and a monthly free tier of BigQuery queries).
+```mermaid
+flowchart TD
+    GCP[Google Cloud] --> Personal[Individual account]
+    GCP --> Company[Company account]
+    Personal --> Gmail[Personal Google account]
+    Gmail --> Standalone[Standalone organization or No organization]
+    Standalone --> P1[Projects]
+    Company --> Identity[Google Workspace or Cloud Identity]
+    Identity --> Org[Organization]
+    Org --> Folder[Folders - optional]
+    Folder --> P2[Projects]
+    Org --> P2
+```
 
-### Steps
+### 4.1 Individual account
 
-1. Go to <https://cloud.google.com/free> and click **Get started for free**.
-2. Sign in with a Google account.
-3. Choose your country and accept the terms.
-4. Enter account type, address, and a payment method (credit/debit card). Google uses it for identity verification. You are not charged unless you manually upgrade to a paid account.
-5. Complete the sign-up. You land in the Cloud Console with a default project.
+If you are a student, developer or someone learning DevOps, you can start with a personal Google account.
 
-### Tips
+**Steps to get started:**
 
-- Use a personal Google account for learning, not your employer's.
-- Set a budget alert on Day 2 before you create resources.
-- The free trial ends when the credit runs out or the time expires, whichever comes first. Resources stop until you upgrade.
+1. Open [Google Cloud Free](https://cloud.google.com/free).
+2. Click **Get started for free** and sign in with your Google account.
+3. Select your country and review the terms.
+4. Complete the account and payment verification process, if required.
+5. Activate the Free Trial if you are eligible.
+6. Open the [Google Cloud Console](https://console.cloud.google.com/).
+
+Your projects may appear under a standalone organization or **No organization**, depending on your account setup.
+
+Check the [official Free Trial and Free Tier information](https://docs.cloud.google.com/free/docs/free-cloud-features) for current credit amounts, duration, eligibility and limits. Do not upgrade to paid billing unless you understand the costs.
+
+### 4.2 Company account
+
+Suppose a company has development, testing, production and security teams. Each team needs its own resources, and the company needs to control who can access them.
+
+Companies can use Google Workspace or Cloud Identity with a verified company domain to manage users and their Google Cloud organization centrally.
+
+For example, consider a company called Tagent.
+
+```text
+Organization: tagent.cfd
+│
+├── Folder: Development
+│   ├── Project: tagent-dev
+│   └── Project: tagent-testing
+│
+├── Folder: Production
+│   ├── Project: tagent-prod
+│   └── Project: tagent-database
+│
+└── Folder: Security
+    └── Project: tagent-monitoring
+```
+
+This is an example of how a company might organize its cloud resources, not a description of an existing deployment.
+
+- **Organization:** The top-level resource for central administration, where applicable.
+- **Folder:** An optional grouping of related projects.
+- **Project:** A container for cloud resources such as virtual machines, databases and networks.
+- **Resource:** An actual cloud service instance, such as a VM or storage bucket.
+- **Billing account:** The account linked to projects to pay for billable usage.
+
+Folders are optional. A company can also place projects directly under its organization.
+
+### 4.3 Individual account vs company account
+
+| Feature | Individual account | Company account |
+|---------|--------------------|-----------------|
+| Purpose | Learning and personal projects | Business applications |
+| Identity | Personal Google account | Managed Google account |
+| Users | Individual or small team | Multiple employees |
+| Organization | Standalone organization or No organization, as applicable | Managed organization |
+| Folders | Optional, where supported | Optional |
+| Permissions | Project-level IAM and organization-level IAM where applicable | Centralized and project-level IAM |
+| Example | GCP practice labs | Production infrastructure |
+
+### 4.4 Verify your account using Cloud Shell
+
+Open the Google Cloud Console and click the Cloud Shell terminal icon.
+
+Check which account you are signed in with:
+
+```bash
+gcloud auth list
+```
+
+Check which organizations you can access:
+
+```bash
+gcloud organizations list
+```
+
+Check which projects you can access:
+
+```bash
+gcloud projects list
+```
+
+Check the currently selected project:
+
+```bash
+gcloud config get-value project
+```
+
+(Optional) Check the parent of an existing project:
+
+```bash
+gcloud projects describe PROJECT_ID --format="yaml(projectId,parent)"
+```
+
+Replace `PROJECT_ID` with your actual project ID. You may see empty results if you have no accessible organizations or projects. These commands do not create cloud resources.
+
+### 4.5 Which account will we use in this course?
+
+We will use a personal Google account for our practice labs. You do not need to purchase a domain or a Google Workspace subscription.
+
+If you already have a company or university account, use it only if you have permission.
+
+In Day 2, we will configure a learning project, understand billing and set a budget alert before creating billable resources. Remember that budget alerts notify you about spending but do not automatically stop charges.
+
+**Official references:**
+
+- [Google Cloud Free Trial and Free Tier](https://docs.cloud.google.com/free/docs/free-cloud-features)
+- [Google Cloud organization resource](https://docs.cloud.google.com/resource-manager/docs/creating-managing-organization)
+- [Standalone organizations](https://docs.cloud.google.com/resource-manager/docs/standalone-organization-overview)
 
 ## 5. Understanding the GCP Console and Cloud Shell
 
